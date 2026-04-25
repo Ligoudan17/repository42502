@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title th:text="${employee.id == null ? '添加员工' : '编辑员工'}"></title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="bi bi-person-fill"></i> 
+                <th:block th:text="${employee.id == null ? '添加员工' : '编辑员工'}"></th:block>
+            </h2>
+            <a th:href="@{/employees}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> 返回列表
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">基本信息</h5>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/employees/save}" method="post" th:object="${employee}" class="needs-validation">
+                    <input type="hidden" th:field="*{id}" />
+                    
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">员工编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" th:field="*{employeeNo}" 
+                                   required placeholder="例如：EMP001">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('employeeNo')}" 
+                                 th:errors="*{employeeNo}"></div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">姓名 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" th:field="*{name}" 
+                                   required placeholder="请输入姓名">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" 
+                                 th:errors="*{name}"></div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">性别</label>
+                            <select class="form-select" th:field="*{gender}">
+                                <option value="">请选择</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">出生日期</label>
+                            <input type="date" class="form-control" th:field="*{birthDate}">
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">身份证号</label>
+                            <input type="text" class="form-control" th:field="*{idCard}" 
+                                   placeholder="请输入身份证号">
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">联系电话</label>
+                            <input type="text" class="form-control" th:field="*{phone}" 
+                                   placeholder="请输入联系电话">
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">电子邮箱</label>
+                            <input type="email" class="form-control" th:field="*{email}" 
+                                   placeholder="请输入电子邮箱">
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">部门 <span class="text-danger">*</span></label>
+                            <select class="form-select" th:field="*{department}" required>
+                                <option value="">请选择部门</option>
+                                <option th:each="dept : ${departments}" 
+                                        th:value="${dept}" 
+                                        th:text="${dept}"></option>
+                                <option value="技术部">技术部</option>
+                                <option value="市场部">市场部</option>
+                                <option value="人事部">人事部</option>
+                                <option value="财务部">财务部</option>
+                                <option value="行政部">行政部</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('department')}" 
+                                 th:errors="*{department}"></div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">职位 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" th:field="*{position}" 
+                                   required placeholder="请输入职位">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('position')}" 
+                                 th:errors="*{position}"></div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">入职日期</label>
+                            <input type="date" class="form-control" th:field="*{joinDate}">
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">状态</label>
+                            <select class="form-select" th:field="*{status}">
+                                <option value="在职">在职</option>
+                                <option value="离职">离职</option>
+                                <option value="休假">休假</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">联系地址</label>
+                            <input type="text" class="form-control" th:field="*{address}" 
+                                   placeholder="请输入联系地址">
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label">备注</label>
+                            <textarea class="form-control" th:field="*{remark}" rows="3" 
+                                      placeholder="请输入备注信息"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary me-2">
+                            <i class="bi bi-save-fill"></i> 保存
+                        </button>
+                        <a th:href="@{/employees}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> 取消
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
