@@ -3,6 +3,7 @@ package com.hrms.entity;
 import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -41,6 +42,9 @@ public class Employee {
     private LocalDate joinDate;
 
     private String status; // 在职、离职、休假等
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal baseSalary; // 基本工资
 
     @Column(columnDefinition = "TEXT")
     private String remark;
@@ -151,6 +155,14 @@ public class Employee {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public BigDecimal getBaseSalary() {
+        return baseSalary;
+    }
+
+    public void setBaseSalary(BigDecimal baseSalary) {
+        this.baseSalary = baseSalary;
     }
 
     public String getRemark() {

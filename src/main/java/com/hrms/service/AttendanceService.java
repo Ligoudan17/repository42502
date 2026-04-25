@@ -71,6 +71,12 @@ public class AttendanceService {
         long absentDays = 0;
         long leaveDays = 0;
         
+        long personalLeaveDays = 0;
+        long sickLeaveDays = 0;
+        long maternityLeaveDays = 0;
+        long annualLeaveDays = 0;
+        long otherLeaveDays = 0;
+        
         for (Attendance attendance : attendances) {
             String status = attendance.getStatus();
             if ("正常".equals(status)) {
@@ -83,6 +89,18 @@ public class AttendanceService {
                 absentDays++;
             } else if ("请假".equals(status)) {
                 leaveDays++;
+                String leaveType = attendance.getLeaveType();
+                if ("事假".equals(leaveType)) {
+                    personalLeaveDays++;
+                } else if ("病假".equals(leaveType)) {
+                    sickLeaveDays++;
+                } else if ("产假".equals(leaveType)) {
+                    maternityLeaveDays++;
+                } else if ("年假".equals(leaveType)) {
+                    annualLeaveDays++;
+                } else {
+                    otherLeaveDays++;
+                }
             }
         }
         
@@ -98,6 +116,13 @@ public class AttendanceService {
         summary.put("earlyLeaveDays", earlyLeaveDays);
         summary.put("absentDays", absentDays);
         summary.put("leaveDays", leaveDays);
+        
+        summary.put("personalLeaveDays", personalLeaveDays);
+        summary.put("sickLeaveDays", sickLeaveDays);
+        summary.put("maternityLeaveDays", maternityLeaveDays);
+        summary.put("annualLeaveDays", annualLeaveDays);
+        summary.put("otherLeaveDays", otherLeaveDays);
+        
         summary.put("attendances", attendances);
         
         return summary;

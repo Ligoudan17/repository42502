@@ -42,6 +42,9 @@ public class SalaryRecord {
     @Column(columnDefinition = "TEXT")
     private String remark;
 
+    @Column(nullable = false)
+    private Boolean isDeleted = false;
+
     public SalaryRecord() {
     }
 
@@ -132,6 +135,14 @@ public class SalaryRecord {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Boolean getIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(Boolean isDeleted) {
+        this.isDeleted = isDeleted;
     }
 
     public String getRemark() {

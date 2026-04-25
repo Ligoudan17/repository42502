@@ -25,6 +25,8 @@ public class Attendance {
 
     private String status; // 正常、迟到、早退、缺勤、请假等
 
+    private String leaveType; // 请假类型：事假、病假、产假、年假等，当status为"请假"时使用
+
     @Column(columnDefinition = "TEXT")
     private String remark;
 
@@ -78,6 +80,14 @@ public class Attendance {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getLeaveType() {
+        return leaveType;
+    }
+
+    public void setLeaveType(String leaveType) {
+        this.leaveType = leaveType;
     }
 
     public String getRemark() {
